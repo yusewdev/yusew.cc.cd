@@ -1,0 +1,171 @@
+<html lang="tr"><head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Verdana', 'Tahoma', sans-serif;
+        }
+
+        /* Klasik MediaWiki 88x31 / 120x40 Retro Rozet Kutusu */
+        .mw-badge {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 145px;
+            height: 44px;
+            padding: 3px 6px;
+            text-decoration: none;
+            box-sizing: border-box;
+            /* Eski tip metalik/gümüş-mavi gradyan arka plan */
+            background: linear-gradient(180deg, #ffffff 0%, #e1e8f0 45%, #c5d2e0 55%, #eef3f8 100%);
+            /* Klasik Windows / MediaWiki kabartmalı çift kenarlık */
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #6b7b8c;
+            border-bottom: 2px solid #6b7b8c;
+            box-shadow: 0 0 0 1px #3a4754, inset 0 0 4px rgba(255,255,255,0.8);
+            transition: filter 0.15s ease;
+            overflow: hidden;
+        }
+
+        .mw-badge:hover {
+            filter: brightness(1.06);
+        }
+
+        .mw-badge:active {
+            /* Tıklanınca içe göçme efekti (eski buton hissi) */
+            border-top: 2px solid #6b7b8c;
+            border-left: 2px solid #6b7b8c;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+        }
+
+        /* Arka plandaki eski tip yatay tarama çizgileri (scanlines) */
+        .mw-badge::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.25),
+                rgba(255, 255, 255, 0.25) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+        }
+
+        /* Arka plan sağ köşedeki süslü retro dişli / ağ ikonu */
+        .retro-bg-icon {
+            position: absolute;
+            right: -6px;
+            bottom: -8px;
+            width: 44px;
+            height: 44px;
+            opacity: 0.18;
+            pointer-events: none;
+        }
+
+        /* Üstteki "POWERED BY" şeridi */
+        .powered-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 8px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #334e68;
+            text-transform: uppercase;
+            border-bottom: 1px dotted #829ab1;
+            padding-bottom: 1px;
+            z-index: 1;
+        }
+
+        .sparkle {
+            color: #d97706;
+            font-size: 9px;
+            animation: blink 1.5s infinite alternate;
+        }
+
+        /* Ana Marka Satırı */
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            margin-top: 1px;
+        }
+
+        .yusew-tag {
+            font-size: 12px;
+            font-weight: 900;
+            align-self: flex-start;
+            margin-right: 3px;
+            margin-top: -2px;
+            display: inline-flex;
+            align-items: baseline;
+            background: linear-gradient(90deg, #e11d48, #d97706, #059669, #0284c7, #7c3aed, #e11d48);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 3.5s linear infinite;
+            filter: drop-shadow(0px 1px 0px rgba(255,255,255,0.9));
+        }
+
+        .us-big {
+            font-size: 15px;
+            font-weight: 900;
+            margin: 0 0.5px;
+        }
+
+        .tech-name {
+            font-family: 'Georgia', 'Times New Roman', serif; /* MediaWiki klasik serif fontu */
+            font-size: 16px;
+            font-weight: bold;
+            color: #102a43;
+            letter-spacing: 0.8px;
+            text-shadow: 1px 1px 0px #ffffff;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="https://yusew.xo.je" target="_blank" class="mw-badge" title="Powered by Yusew TECH">
+        <!-- Arka planda klasik MediaWiki / Ayçiçeği-Dişli tarzı filigran -->
+        <svg class="retro-bg-icon" viewBox="0 0 24 24" fill="#102a43">
+            <path d="M12 2L14.5 6.5L19.5 5.5L18.5 10.5L23 13L18.5 15.5L19.5 20.5L14.5 19.5L12 24L9.5 19.5L4.5 20.5L5.5 15.5L1 13L5.5 10.5L4.5 5.5L9.5 6.5L12 2ZM12 8C9.79 8 8 9.79 8 12C8 14.21 9.79 16 12 16C14.21 16 16 14.21 16 12C16 9.79 14.21 8 12 8Z"></path>
+        </svg>
+
+        <div class="powered-bar">
+            <span class="sparkle">✦</span>
+            <span>POWERED BY</span>
+            <span class="sparkle">✦</span>
+        </div>
+
+        <div class="brand-row">
+            <span class="yusew-tag">ʸ<span class="us-big">ᵁˢ</span>ᵉʷ</span>
+            <span class="tech-name">TECH</span>
+        </div>
+    </a>
+
+
+
+</body></html>
