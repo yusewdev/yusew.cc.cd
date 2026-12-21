@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a10">
+<meta name="description" content="YUSEW TECH — Teknoloji, yazılım ve geleceği şekillendiren projeler.">
+<title>YUSEW TECH — Beyond Technology</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #080a10;
+  --surface: #10141e;
+  --blue: #527bff;
+  --text: #f5f7ff;
+  --muted: #929bad;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+nav {
+  height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 9%;
+  border-bottom: 1px solid #ffffff10;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: #080a10dd;
+  backdrop-filter: blur(20px);
+  z-index: 100;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--blue); }
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  font-size: 13px;
+  color: #aeb7c9;
+}
+
+.nav-links a:hover { color: white; }
+
+.menu {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 130px 20px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  background: #315cff25;
+  filter: blur(130px);
+  border-radius: 50%;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-content { position: relative; z-index: 1; }
+
+.tag {
+  display: inline-block;
+  border: 1px solid #527bff55;
+  color: #8daaff;
+  background: #527bff12;
+  border-radius: 30px;
+  padding: 9px 17px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 10vw, 112px);
+  font-weight: 900;
+  letter-spacing: -7px;
+  line-height: 1;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 550px;
+  line-height: 1.8;
+  margin: 28px auto 35px;
+  font-size: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 25px;
+  background: var(--blue);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px #527bff55;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #ffffff30;
+  margin-left: 10px;
+}
+
+section {
+  padding: 110px 9%;
+}
+
+.section-tag {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 49px);
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+.about {
+  background: #0c0f17;
+}
+
+.about-content {
+  max-width: 750px;
+}
+
+.about p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 2;
+}
+
+.projects {
+  text-align: center;
+}
+
+.projects-desc {
+  color: var(--muted);
+  margin-bottom: 55px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+
+.project {
+  background: var(--surface);
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+  padding: 32px;
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+  border-color: #527bff80;
+  background: #141b2c;
+}
+
+.project-icon {
+  width: 53px;
+  height: 53px;
+  border-radius: 12px;
+  background: #527bff18;
+  color: #7595ff;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  margin-bottom: 28px;
+}
+
+.project h3 {
+  font-size: 21px;
+  margin-bottom: 13px;
+}
+
+.project p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  min-height: 70px;
+}
+
+.project a {
+  display: inline-block;
+  color: #829eff;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 23px;
+}
+
+.vision {
+  background: linear-gradient(120deg, #101a35, #0c0f17);
+  text-align: center;
+}
+
+.vision h2 {
+  font-size: clamp(32px, 5vw, 53px);
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.25;
+  letter-spacing: -2px;
+}
+
+.vision p {
+  color: var(--muted);
+  max-width: 570px;
+  margin: 25px auto 0;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 15px 0 30px;
+}
+
+footer {
+  border-top: 1px solid #ffffff12;
+  padding: 30px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #7d879b;
+  font-size: 11px;
+}
+
+footer strong { color: white; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+  .project-grid { grid-template-columns: 1fr; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    background: #0b0e16;
+    padding: 30px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .nav-links.active { display: flex; }
+  .menu { display: block; }
+  .hero h1 { letter-spacing: -4px; }
+  section { padding: 85px 7%; }
+  footer { flex-direction: column; text-align: center; }
+  .btn-outline { margin: 12px 0 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">YUSEW<span>.</span>TECH</a>
+
+  <div class="nav-links" id="links">
+    <a href="#home">Ana Sayfa</a>
+    <a href="#about">Hakkımızda</a>
+    <a href="#projects">Projeler</a>
+    <a href="#vision">Vizyonumuz</a>
+    <a href="#contact">İletişim</a>
+  </div>
+
+  <button class="menu" onclick="toggleMenu()">☰</button>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">INNOVATION • TECHNOLOGY • FUTURE</div>
+    <h1>YUSEW<span>TECH</span></h1>
+    <p>
+      Teknolojiyi yalnızca kullanmakla kalmıyor,
+      kendi fikirlerimizle geleceği şekillendirmeyi hedefliyoruz.
+      Yeni nesil yazılım ve teknoloji çözümleri.
+    </p>
+    <a href="#projects" class="btn">Projelerimizi Keşfet ↗</a>
+    <a href="#about" class="btn btn-outline">Hakkımızda</a>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="about-content reveal">
+    <div class="section-tag">WHO WE ARE</div>
+    <h2 class="section-title">Fikirlerden teknolojiye.</h2>
+    <p>
+      YUSEW TECH, yazılım ve teknoloji alanında yenilikçi
+      fikirler geliştirmeyi amaçlayan bir teknoloji girişimidir.
+      Amacımız, sadece mevcut teknolojileri takip etmek değil,
+      kendi projelerimizi geliştirerek dijital dünyada iz bırakmaktır.
+      <br><br>
+      Her proje bir fikirle başlar. Biz bu fikirleri çalışan
+      sistemlere, yazılımlara ve dijital deneyimlere dönüştürmeye
+      odaklanıyoruz.
+    </p>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-tag">OUR PROJECTS</div>
+  <h2 class="section-title">Projelerimiz.</h2>
+  <p class="projects-desc">
+    Teknoloji dünyasına kendi imzamızı taşıyan çalışmalar.
+  </p>
+
+  <div class="project-grid">
+
+    <article class="project reveal">
+      <div class="project-icon">✦</div>
+      <h3>Nexus AI</h3>
+      <p>
+        Yapay zekâ alanında geliştirilen bağımsız bir proje.
+        Kendi teknolojik yaklaşımıyla dijital asistan deneyimini
+        geliştirmeyi hedefliyor.
+      </p>
+      <a href="https://s-d-ka.onrender.com" target="_blank">
+        Projeyi Keşfet ↗
+      </a>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-icon">◈</div>
+      <h3>QuantumOS</h3>
+      <p>
+        İşletim sistemi ve yazılım dünyasına yönelik
+        yenilikçi fikirler üzerine geliştirilen teknoloji projesi.
+      </p>
+      <a href="#contact">Daha Fazla Bilgi ↗</a>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-icon">⌘</div>
+      <h3>YUSEW Ecosystem</h3>
+      <p>
+        Farklı projeleri ve teknolojileri ortak bir çatı altında
+        bir araya getirmeyi amaçlayan dijital ekosistem.
+      </p>
+      <a href="#contact">Daha Fazla Bilgi ↗</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="vision" id="vision">
+  <div class="section-tag">OUR VISION</div>
+  <h2>Gelecek sadece beklenmez. İnşa edilir.</h2>
+  <p>
+    Büyük teknolojiler büyük fikirlerle başlar.
+    Bizim hedefimiz, düşünmekten üretmeye ve üretmekten
+    geliştirmeye uzanan bir teknoloji yolculuğu.
+  </p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-tag">GET IN TOUCH</div>
+  <h2 class="section-title">Birlikte geliştirelim.</h2>
+  <p>Projelerimizi keşfedin ve YUSEW TECH dünyasına katılın.</p>
+  <a href="https://instagram.com/yusew_tech" target="_blank" class="btn">
+    İletişime Geç ↗
+  </a>
+</section>
+
+<footer>
+  <strong>YUSEW TECH</strong>
+  <span>© 2026 YUSEW TECH. All rights reserved.</span>
+  <span>Built with vision.</span>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("links").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("links").classList.remove("active");
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+</script>
+<div style="position: fixed; bottom: 12px; right: 12px; width: 150px; height: 48px; z-index: 9999; border: none; background: transparent; pointer-events: auto;">
+  <iframe 
+    src="https://yusew.xo.je/logo" 
+    allowtransparency="true"
+    scrolling="no"
+    style="width: 100%; height: 100%; border: none; display: block; background: transparent; overflow: hidden;" 
+    title="Yusew Tech Widget"
+    loading="lazy">
+  </iframe>
+</div>
+
+</body>
+</html>
